@@ -1,0 +1,17 @@
+import numpy as np
+import cv2
+img=cv2.imread(r"Counting_Coins\Coin_Pics\two.jpg")
+img=cv2.resize(img,(640,800))
+img_copy=img.copy()
+gray=cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+blur=cv2.GaussianBlur(gray,(29,29),17)
+ret,thresh=cv2.threshold(blur,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)
+kernel = np.ones((3,3), np.uint8)
+clean = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel)
+contours,_=cv2.findContours(clean,cv2.RETR_TREE,cv2.CHAIN_APPROX_NONE)
+print("the number of coins are/is", len(contours)-1)
+# ret,thresh=cv2.threshold(gray,170,255,cv2.THRESH_BINARY)
+# print(ret)
+img_copy=cv2.drawContours(img_copy,contours,-1,(0,255,0),3)
+cv2.imshow("thresh",img_copy)
+cv2.waitKey(0)
